@@ -1,0 +1,9 @@
+# CJ-MCP Server 依赖
+# Model Context Protocol 服务器框架
+mcp>=0.1.0
+
+# 注意：
+# - Python 版本要求：3.11 或更高
+# - 安装命令：pip install -r requirements.txt
+# - 如果使用虚拟环境，请先激活虚拟环境再安装
+
