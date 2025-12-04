@@ -1,0 +1,121 @@
+{
+  "version": "1.0",
+  "description": "文档分类标准配置文件",
+  "classification_rules": {
+    "global": {
+      "description": "全局通用文档，包括语法规范、标准库文档、项目通用约定等",
+      "path": "resources/global",
+      "keywords": [
+        "语法",
+        "规范",
+        "标准库",
+        "stdlib",
+        "global",
+        "通用",
+        "约定",
+        "风格",
+        "FFI",
+        "cjnative"
+      ],
+      "subcategories": {
+        "libs": {
+          "description": "标准库文档",
+          "path": "resources/global/libs",
+          "keywords": [
+            "标准库",
+            "stdlib",
+            "package",
+            "api",
+            "samples"
+          ]
+        }
+      }
+    },
+    "modules": {
+      "description": "模块专属文档，按功能模块分类",
+      "path": "resources/modules",
+      "keywords": [
+        "模块",
+        "module",
+        "功能",
+        "设计",
+        "实现",
+        "分析"
+      ],
+      "subcategories": {
+        "incremental_engine": {
+          "description": "增量引擎相关文档",
+          "path": "resources/modules/incremental engine",
+          "keywords": [
+            "增量引擎",
+            "incremental",
+            "dependency",
+            "依赖",
+            "状态变更",
+            "更新机制"
+          ]
+        },
+        "ui": {
+          "description": "UI相关文档",
+          "path": "resources/modules/ui",
+          "keywords": [
+            "UI",
+            "界面",
+            "布局",
+            "Layout",
+            "Navigation",
+            "导航",
+            "回调",
+            "callback",
+            "FFI"
+          ]
+        },
+        "serialization_deserialization": {
+          "description": "序列化/反序列化相关文档",
+          "path": "resources/modules/serialization_deserialization",
+          "keywords": [
+            "序列化",
+            "反序列化",
+            "serialization",
+            "deserialization"
+          ]
+        }
+      }
+    },
+    "project_docs": {
+      "description": "项目级文档，包括README、测试指南、评估报告等",
+      "path": ".",
+      "keywords": [
+        "README",
+        "测试",
+        "test",
+        "评估",
+        "evaluation",
+        "指南",
+        "guide",
+        "报告",
+        "report",
+        "AGENTS",
+        "QUICK_TEST"
+      ],
+      "should_not_move": true,
+      "note": "这些文档通常保留在项目根目录，不需要移动到resources目录"
+    }
+  },
+  "unclassified_locations": [
+    ".",
+    "resources/modules"
+  ],
+  "file_extensions": [
+    ".md"
+  ],
+  "exclude_patterns": [
+    "README.md",
+    "document_classification.json",
+    "*.json",
+    "*.py",
+    "*.sh",
+    "*.cfg",
+    "*.txt"
+  ]
+}
