@@ -48,12 +48,22 @@ def cj_global() -> str:
 @mcp.resource("proj://modules/{module}")
 def module_docs(module: str) -> str:
     """
-    指定模块的全部文档。
-    module 比如: 'ui', 'engine', 'data', 'ffi'
+    指定模块的全部文档（支持子路径）。
+    module 参数支持：
+    - 模块名：'ui', 'engine', 'data', 'ffi'
+    - 子路径：'ui/cbg', 'ui/callback' 等（使用斜杠分隔）
+    例如：
+    - proj://modules/ui （获取 ui 模块所有文档，包括子目录）
+    - proj://modules/ui/cbg （仅获取 ui/cbg 子目录的文档）
     """
+    # 支持子路径，如 'ui/cbg' -> resources/modules/ui/cbg
+    # Path 对象会自动处理路径分隔符
     mod_dir = MODULES_DIR / module
     if not mod_dir.exists():
-        return f"模块 '{module}' 没有任何文档。"
+        return f"模块路径 '{module}' 不存在（查找位置：{mod_dir}）。"
+
+    if not mod_dir.is_dir():
+        return f"'{module}' 不是一个目录。"
 
     parts: List[str] = []
     for p in mod_dir.rglob("*.md"):
